@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trợ lý ảo hướng nghiệp THCS</title>
+
+  <!-- Thư viện tạo QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f0ff, #f7f9fc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .box {
+      background: #ffffff;
+      width: 420px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .header img {
+      width: 70px;
+      margin-bottom: 6px;
+    }
+
+    .header h2 {
+      margin: 6px 0 2px;
+      font-size: 20px;
+      color: #1a237e;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #555;
+      font-style: italic;
+    }
+
+    .chat {
+      height: 280px;
+      border: 1px solid #dcdcdc;
+      border-radius: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      background: #fafafa;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .ai {
+      background: #e3f2fd;
+      color: #0d47a1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .user {
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #1a73e8;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1558b0;
+    }
+
+    .footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #444;
+    }
+
+    #qrcode {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <div class="header">
+    <!-- Logo trường -->
+    <img src="logo.png" alt="Logo trường">
+    <h2>🤖 Trợ lý ảo hướng nghiệp THCS</h2>
+    <p>Trường THCS Điện Biên Đông</p>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <input id="input" placeholder="Nhập câu trả lời của bạn...">
+  <button onclick="send()">Gửi</button>
+
+  <div class="footer">
+    📱 Quét QR để truy cập nhanh
+    <div id="qrcode"></div>
+  </div>
+
+</div>
+
+<script>
+  let step = 0;
+  let data = {};
+  const chat = document.getElementById("chat");
+
+  function addAI(text) {
+    chat.innerHTML += `<div class="ai">AI: ${text}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function addUser(text) {
+    chat.innerHTML += `<div class="user">Bạn: ${text}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  // Lời chào ban đầu
+  addAI("Xin chào, tôi là trợ lý ảo của thầy Nguyễn Quang Trung.");
+  addAI("Tôi sẽ tư vấn giúp bạn định hướng hướng nghiệp phù hợp sau THCS.");
+  addAI("Trước tiên, bạn đang học lớp mấy? (lớp 8 hay lớp 9)");
+
+  function send() {
+    const input = document.getElementById("input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addUser(text);
+    input.value = "";
+
+    if (step === 0) {
+      data.lop = text;
+      addAI("Cảm ơn bạn. Môn học hoặc sở trường bạn học tốt nhất là gì?");
+      step++;
+    }
+    else if (step === 1) {
+      data.so_truong = text;
+      addAI("Bạn đang mong muốn hoặc yêu thích nghề nghiệp nào?");
+      step++;
+    }
+    else if (step === 2) {
+      data.nghe = text;
+      addAI("Điều kiện gia đình của bạn phù hợp học: THPT, GDTX hay học nghề?");
+      step++;
+    }
+    else {
+      data.dieu_kien = text;
+
+      addAI("📊 <b>PHÂN TÍCH HƯỚNG NGHIỆP</b>");
+      addAI(
+        `• Bạn học ${data.lop}, có sở trường ${data.so_truong}.<br>
+         • Nghề nghiệp mong muốn: ${data.nghe}.<br>
+         • Điều kiện học tập: ${data.dieu_kien}.`
+      );
+
+      addAI("🎯 <b>GỢI Ý:</b> Bạn phù hợp nhóm nghề kỹ thuật – dịch vụ công – công nghệ.");
+
+      addAI(
+        "🛣️ <b>LỘ TRÌNH ĐỀ XUẤT:</b><br>" +
+        "• Sau THCS: chọn THPT hoặc GDTX phù hợp.<br>" +
+        "• Tập trung các môn: Toán – Tin – Khoa học xã hội.<br>" +
+        "• Rèn kỹ năng: kỷ luật, tư duy logic, giao tiếp."
+      );
+
+      addAI("Bạn có muốn tôi tư vấn sâu hơn cho từng lựa chọn không?");
+      step = 999;
+    }
+  }
+
+  // Sinh QR trỏ tới link Drive của bạn
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://drive.google.com/file/d/1DVeJBipllcgXGoOnqCGjlpABgUOTkVaY/view?usp=sharing",
+    width: 100,
+    height: 100
+  });
+</script>
+
+</body>
+</html>
